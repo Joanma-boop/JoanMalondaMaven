@@ -37,13 +37,14 @@ public class Main {
             int height = size.getRows();
             int yOffset = height;
 
-            while (yOffset < -lines.size()) {
+            while (yOffset > -lines.size()) {
                 drawFrame(screen, lines, yOffset);
                 Thread.sleep(100);
                 yOffset--;
 
                 screen.doResizeIfNecessary();
             }
+            screen.stopScreen();
         }catch (Exception e){
             e.printStackTrace();
         }
